@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
+use App\Models\Task;
 use App\Repositories\TaskRepositoryInterface;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
@@ -27,6 +28,7 @@ class TaskController extends Controller
 
     public function store(StoreTaskRequest $request)
     {
+       $this->authorize('create', Task::class);
         $this->tasks->createTask([
             'user_id' => auth()->id(),
             'subject' => $request->subject,
@@ -42,9 +44,7 @@ class TaskController extends Controller
     {
         $task = $this->tasks->findTask($id);
 
-        if ($task->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorize('update', $task);
 
         return view('student.tasks.edit', compact('task'));
     }

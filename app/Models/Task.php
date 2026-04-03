@@ -17,8 +17,10 @@ class Task extends Model
         'is_done',
     ];
 
-    public function user()
+    public function student()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
+
+
 }

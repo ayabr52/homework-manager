@@ -1,44 +1,85 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminStudentController;
+use App\Http\Controllers\AdminTaskController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
 
-Route::get('/', function () {
+/*-------------------- Public Routes -------------------*/
+    Route::get('/', function () {
     return view('welcome');
+     });
+
+      Route::get('/dashboard', function () {
+          return view('dashboard');
+     })->middleware(['auth', 'verified'])->name('dashboard');
+
+ /* ------------------------------ Authentication Routes -------------------------- */
+
+      Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
+        ->name('admin.dashboard');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-
-
-     /*---------------------Student Route ----------------*/
-     Route::get('/student/dashboard', [TaskController::class, 'index'])
-        ->name('student.dashboard');
+    Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    /*---------------------
+    | Student Task Routes
+    ----------------------*/
+    Route::get('/student/dashboard', [TaskController::class, 'index'])->name('student.dashboard');
 
-
-
-    // CRUD للمهام
-    // Route::get('/tasks/create', [TaskController::class, 'create'])->name('tasks.create');
+    // CRUD (For all admin and student )
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
-
     Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
     Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
-
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+
+     });
+
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+        ->name('dashboard');
+
+    // Students
+    Route::get('/students', [AdminStudentController::class, 'index'])
+        ->name('students.index');
+
+    // Tasks
+    Route::get('/tasks', [AdminTaskController::class, 'index'])
+        ->name('tasks.index');
+
+    // Student Tasks
+    Route::get('/student/{id}/tasks', [AdminStudentController::class, 'tasks'])
+        ->name('students.tasks');
+
+    // Settings
+    Route::get('/settings', function () {
+        return view('admin.settings');
+    })->name('settings');
+
+    // حذف مهمة
+Route::delete('/tasks/{id}', [AdminTaskController::class, 'destroy'])
+    ->name('tasks.delete');
+
+// تعديل مهمة
+Route::get('/tasks/{id}/edit', [AdminTaskController::class, 'edit'])
+    ->name('tasks.edit');
+
+// تحديث مهمة
+Route::put('/tasks/{id}', [AdminTaskController::class, 'update'])
+    ->name('tasks.update');
+
 });
 
-// Route::middleware(['auth'])->get('/student/dashboard', function () {
-//     return view('student.dashboard');
-// })->name('student.dashboard');
 
 
-require __DIR__.'/auth.php';
+
+
+require __DIR__ . '/auth.php';
