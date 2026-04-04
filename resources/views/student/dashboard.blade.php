@@ -1,3 +1,6 @@
+<link href="/fullcalendar/main.min.css" rel="stylesheet">
+<script src="/fullcalendar/main.min.js"></script>
+
 <x-student-layout>
 
 <div class="min-h-screen relative overflow-hidden
@@ -177,8 +180,57 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         @endif
 
+         <!----------------------- Celendar ---------------------------->
+    <div class="mt-12 bg-white/10 dark:bg-gray-300/40 backdrop-blur-xl border border-white/10 dark:border-gray-400 rounded-3xl p-6 shadow-2xl">
+        <h2 class="text-2xl font-bold text-white dark:text-gray-900 mb-4 text-center">
+            التقويم الدراسي
+        </h2>
+
+        <div id="calendar" class="bg-white dark:bg-gray-200 rounded-xl p-4"></div>
+
+        <!-------Script of Calendar ---------->
+
+    <script>
+    const tasks = @json($tasks);
+    </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    let calendarEl = document.getElementById('calendar');
+
+    let events = tasks.map(task => ({
+        title: task.subject,
+        start: task.due_date,
+        color: task.is_done ? '#22c55e' : '#eab308', // أخضر = منجز، أصفر = غير منجز
+        url: `/tasks/${task.id}/edit` // عند الضغط يفتح صفحة تعديل المهمة
+    }));
+
+    let calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'ar',
+        height: 650,
+        events: events,
+        eventClick: function(info) {
+            info.jsEvent.preventDefault();
+            if (info.event.url) {
+                window.location.href = info.event.url;
+            }
+        }
+    });
+
+    calendar.render();
+});
+</script>
     </div>
+
+</div> <!-- نهاية المحتوى الحقيقي -->
+
+
+
 </div>
+    </div>
+
+
 
 <!-- ⭐ سكربت النجوم -->
 <script>
@@ -243,5 +295,7 @@ document.querySelectorAll("#toggleTaskForm, #toggleTaskFormSidebar").forEach(btn
     });
 });
 </script>
+
+
 
 </x-student-layout>

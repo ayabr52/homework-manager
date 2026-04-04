@@ -45,10 +45,11 @@
                                 عرض
                             </a>
 
-                            <a href="#"
-                               class="px-3 py-1 rounded-lg bg-green-500 text-white text-sm hover:bg-green-600">
-                                إضافة
-                            </a>
+                           <a href="{{ route('admin.tasks.create', $student->id) }}"
+   class="px-3 py-1 rounded-lg bg-green-500 text-white text-sm hover:bg-green-600">
+    إضافة
+</a>
+
 
                             <a href="#"
                                class="px-3 py-1 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600">
@@ -62,5 +63,7 @@
         </table>
 
     </div>
+
+       {{ $students->links() }}
 
 </x-admin-layout>

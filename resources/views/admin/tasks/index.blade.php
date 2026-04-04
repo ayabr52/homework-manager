@@ -19,7 +19,7 @@
                 @foreach ($tasks as $task)
                     <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
 
-                        <td class="py-3">{{ $task->title }}</td>
+                        <td class="py-3">{{ $task->subject }}</td>
                         <td class="py-3">{{ $task->student->name }}</td>
 
                         <td class="py-3">
@@ -33,20 +33,26 @@
 
                         <td class="py-3 flex gap-2 justify-end">
 
-                            <a href="/admin/tasks/{{ $task->id }}"
-                               class="px-3 py-1 rounded-lg bg-indigo-500 text-white text-sm hover:bg-indigo-600">
-                                عرض
-                            </a>
+                            <a href="{{ route('admin.tasks.show', $task->id) }}"
+   class="px-3 py-1 rounded-lg bg-indigo-500 text-white text-sm hover:bg-indigo-600">
+    عرض
+</a>
 
-                            <a href="#"
-                               class="px-3 py-1 rounded-lg bg-green-500 text-white text-sm hover:bg-green-600">
-                                تعديل
-                            </a>
 
-                            <a href="#"
-                               class="px-3 py-1 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600">
-                                حذف
-                            </a>
+                            <a href="{{ route('admin.tasks.edit', $task->id) }}"
+   class="px-3 py-1 rounded-lg bg-green-500 text-white text-sm hover:bg-green-600">
+    تعديل
+</a>
+
+
+                            <form action="{{ route('admin.tasks.delete', $task->id) }}" method="POST">
+    @csrf
+    @method('DELETE')
+    <button class="px-3 py-1 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600">
+        حذف
+    </button>
+</form>
+
 
                         </td>
 
@@ -56,5 +62,6 @@
         </table>
 
     </div>
+        {{ $tasks->links() }}
 
 </x-admin-layout>

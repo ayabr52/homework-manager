@@ -19,7 +19,7 @@
                     <th class="py-3">الوصف</th>
                     <th class="py-3">تاريخ التسليم</th>
                     <th class="py-3">الحالة</th>
-                    <th class="py-3">إجراءات</th>
+                
                 </tr>
             </thead>
 

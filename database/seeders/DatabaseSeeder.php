@@ -19,5 +19,6 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        \App\Models\User::factory()->count(11)->create();
     }
 }

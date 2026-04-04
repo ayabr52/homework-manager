@@ -6,6 +6,7 @@
     <title>{{ $title ?? 'Student Dashboard' }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 
 <body class="min-h-screen bg-[#0f0c29] dark:bg-[#e5e7eb] text-white dark:text-gray-900 transition-colors duration-500">
