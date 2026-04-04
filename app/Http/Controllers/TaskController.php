@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-     use AuthorizesRequests;
+    use AuthorizesRequests;
     protected $tasks;
 
     public function __construct(TaskRepositoryInterface $tasks)
@@ -22,13 +22,19 @@ class TaskController extends Controller
 
     public function index()
     {
-        $tasks = $this->tasks->getUserTasks(auth()->id());
-        return view('student.dashboard', compact('tasks'));
+        $tasks = $this->tasks
+            ->getUserTasksQuery(auth()->id())
+            ->paginate(5);
+
+        $calendarTasks = $this->tasks
+            ->getUserTasksForCalendar(auth()->id());
+
+        return view('student.dashboard', compact('tasks', 'calendarTasks'));
     }
 
     public function store(StoreTaskRequest $request)
     {
-       $this->authorize('create', Task::class);
+        $this->authorize('create', Task::class);
         $this->tasks->createTask([
             'user_id' => auth()->id(),
             'subject' => $request->subject,
@@ -69,5 +75,18 @@ class TaskController extends Controller
         $this->tasks->deleteTask($id);
 
         return redirect()->route('student.dashboard')->with('success', 'تم حذف الواجب');
+    }
+
+    public function calendarTasks()
+    {
+        $tasks = Task::where('student_id', auth()->id())->get();
+
+        return $tasks->map(function ($task) {
+            return [
+                'title' => $task->title,
+                'start' => $task->due_date,
+                'color' => '#4f46e5'
+            ];
+        });
     }
 }

@@ -1,5 +1,10 @@
-<link href="/fullcalendar/main.min.css" rel="stylesheet">
-<script src="/fullcalendar/main.min.js"></script>
+<link rel="stylesheet" href="/fullcalendar/core.css">
+<link rel="stylesheet" href="/fullcalendar/daygrid.css">
+
+<script src="/fullcalendar/core.js"></script>
+<script src="/fullcalendar/daygrid.js"></script>
+<script src="/fullcalendar/interaction.js"></script>
+
 
 <x-student-layout>
 
@@ -177,6 +182,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </tbody>
             </table>
 
+            {{ $tasks->links() }}
+
         </div>
         @endif
 
@@ -193,23 +200,24 @@ document.addEventListener("DOMContentLoaded", () => {
     <script>
     const tasks = @json($tasks);
     </script>
-    <script>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
 
     let calendarEl = document.getElementById('calendar');
 
-    let events = tasks.map(task => ({
+    // نحول بيانات التقويم إلى Events يفهمها FullCalendar
+    let events = @json($calendarTasks).map(task => ({
         title: task.subject,
         start: task.due_date,
-        color: task.is_done ? '#22c55e' : '#eab308', // أخضر = منجز، أصفر = غير منجز
-        url: `/tasks/${task.id}/edit` // عند الضغط يفتح صفحة تعديل المهمة
+        color: task.is_done ? '#22c55e' : '#eab308',
+        url: `/tasks/${task.id}/edit`
     }));
 
     let calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
         locale: 'ar',
         height: 650,
-        events: events,
+        events: events, // ← رجعنا نستخدم events بعد تحويلها
         eventClick: function(info) {
             info.jsEvent.preventDefault();
             if (info.event.url) {
@@ -221,6 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
     calendar.render();
 });
 </script>
+
+
     </div>
 
 </div> <!-- نهاية المحتوى الحقيقي -->

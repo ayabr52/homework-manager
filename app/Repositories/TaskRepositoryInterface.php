@@ -4,7 +4,12 @@ namespace App\Repositories;
 
 interface TaskRepositoryInterface
 {
-    public function getUserTasks($userId);
+    // للجدول (Query Builder)
+    public function getUserTasksQuery($userId);
+
+    // للتقويم (Collection كاملة)
+    public function getUserTasksForCalendar($userId);
+
     public function createTask(array $data);
     public function updateTask($taskId, array $data);
     public function deleteTask($taskId);

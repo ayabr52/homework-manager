@@ -1,0 +1,7 @@
+.fc-daygrid-day {
+  border: 1px solid #e5e7eb;
+}
+.fc-daygrid-day-number {
+  padding: 4px;
+  font-weight: 600;
+}

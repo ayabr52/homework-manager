@@ -1,0 +1,7 @@
+.fc {
+  --fc-border-color: #ddd;
+  --fc-button-bg-color: #4f46e5;
+  --fc-button-border-color: #4f46e5;
+  --fc-button-hover-bg-color: #4338ca;
+  --fc-button-active-bg-color: #3730a3;
+}

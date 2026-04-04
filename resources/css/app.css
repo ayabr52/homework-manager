@@ -1,3 +1,94 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===========================
+   FULLCALENDAR CUSTOM THEME
+   =========================== */
+
+/* Light Mode */
+.fc {
+    --fc-border-color: #e5e7eb;
+    --fc-page-bg-color: #ffffff;
+    --fc-neutral-bg-color: #f9fafb;
+    --fc-button-bg-color: #4f46e5;
+    --fc-button-border-color: #4f46e5;
+    --fc-button-hover-bg-color: #4338ca;
+    --fc-button-active-bg-color: #3730a3;
+    --fc-today-bg-color: #eef2ff;
+    color: #111827;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.fc .fc-daygrid-day-number {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Dark Mode */
+.dark .fc {
+    --fc-border-color: #3f3f46;
+    --fc-page-bg-color: #18181b;
+    --fc-neutral-bg-color: #27272a;
+    --fc-button-bg-color: #6366f1;
+    --fc-button-border-color: #6366f1;
+    --fc-button-hover-bg-color: #4f46e5;
+    --fc-button-active-bg-color: #4338ca;
+    --fc-today-bg-color: #27272a;
+    color: #f4f4f5 !important;
+}
+
+.dark .fc .fc-toolbar-title,
+.dark .fc .fc-daygrid-day-number,
+.dark .fc .fc-col-header-cell-cushion {
+    color: #f4f4f5 !important;
+}
+
+.dark .fc .fc-daygrid-day {
+    background: #18181b;
+    border-color: #3f3f46;
+}
+
+.dark .fc .fc-daygrid-day.fc-day-today {
+    background: #27272a !important;
+}
+
+.dark .fc .fc-daygrid-day-number {
+    color: #e4e4e7 !important;
+}
+
+.dark .fc .fc-col-header-cell-cushion {
+    color: #d4d4d8 !important;
+}
+.dark .fc .fc-daygrid-day.fc-day-today {
+    background: #3f3f46 !important;
+    border-radius: 6px;
+}
+
+/* .dark .fc-event {
+    background-color: #4f46e5 !important;
+    border: none !important;
+    color: white !important;
+    padding: 2px 4px;
+    border-radius: 4px;
+} */
+
+/* Student-friendly event style */
+.fc-event-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+/* Icon inside event */
+.fc-event-title::before {
+    content: "📘";
+    font-size: 14px;
+}
+

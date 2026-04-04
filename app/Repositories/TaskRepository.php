@@ -6,9 +6,19 @@ use App\Models\Task;
 
 class TaskRepository implements TaskRepositoryInterface
 {
-    public function getUserTasks($userId)
+     // للجدول (مع paginate)
+    public function getUserTasksQuery($userId)
     {
-        return Task::where('user_id', $userId)->get();
+        return Task::where('user_id', $userId)
+            ->orderBy('id', 'desc');
+    }
+
+    // للتقويم (Collection كاملة)
+    public function getUserTasksForCalendar($userId)
+    {
+        return Task::where('user_id', $userId)
+            ->orderBy('id', 'desc')
+            ->get();
     }
 
     public function createTask(array $data)
