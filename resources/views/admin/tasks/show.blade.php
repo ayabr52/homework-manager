@@ -23,7 +23,7 @@
 
         <div class="mb-4">
             <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300">تاريخ التسليم:</h3>
-            <p class="text-gray-900 dark:text-gray-100">{{ $task->due_date }}</p>
+            <p class="text-gray-900 dark:text-gray-100">{{ $task->end_at }}</p>
         </div>
 
         <div class="mb-4">
@@ -36,12 +36,12 @@
 
         <div class="flex gap-3 mt-6">
 
-            <a href="{{ route('admin.tasks.edit', $task->id) }}"
+            <a href="{{ route('admin.tasks.edit', [$task->user_id, $task->id]) }}"
                class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">
                 تعديل
             </a>
 
-            <form action="{{ route('admin.tasks.delete', $task->id) }}" method="POST">
+            <form action="{{ route('admin.tasks.delete', [$task->user_id, $task->id]) }}" method="POST">
                 @csrf
                 @method('DELETE')
                 <button class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700">

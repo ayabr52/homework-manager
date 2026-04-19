@@ -24,8 +24,8 @@
 
                         <td class="py-3">
                             <span class="px-3 py-1 rounded-lg text-sm
-                                {{ $task->completed ? 'bg-green-500 text-white' : 'bg-yellow-500 text-white' }}">
-                                {{ $task->completed ? 'منجز' : 'قيد التنفيذ' }}
+                                {{ $task->is_done ? 'bg-green-500 text-white' : 'bg-yellow-500 text-white' }}">
+                                {{ $task->is_done ? 'منجز' : 'قيد التنفيذ' }}
                             </span>
                         </td>
 
@@ -39,19 +39,21 @@
 </a>
 
 
-                            <a href="{{ route('admin.tasks.edit', $task->id) }}"
+                            <a href="{{ route('admin.tasks.edit', [$task->student->id, $task->id]) }}"
    class="px-3 py-1 rounded-lg bg-green-500 text-white text-sm hover:bg-green-600">
     تعديل
 </a>
 
 
-                            <form action="{{ route('admin.tasks.delete', $task->id) }}" method="POST">
+
+<form action="{{ route('admin.tasks.delete', [$task->student->id, $task->id]) }}" method="POST">
     @csrf
     @method('DELETE')
     <button class="px-3 py-1 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600">
         حذف
     </button>
 </form>
+
 
 
                         </td>

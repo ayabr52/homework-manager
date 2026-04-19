@@ -16,7 +16,14 @@ class UpdateTaskRequest extends FormRequest
         return [
             'subject' => 'required|string|max:255',
             'description' => 'required|string',
-            'due_date' => 'required|date|after_or_equal:today',
+
+            // وقت البداية
+            'start_at' => 'required|date',
+
+            // وقت النهاية (لازم يكون بعد أو يساوي البداية)
+            'end_at' => 'required|date|after_or_equal:start_at',
+
+            // الحالة
             'is_done' => 'nullable|boolean',
         ];
     }

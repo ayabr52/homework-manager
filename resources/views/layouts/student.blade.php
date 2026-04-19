@@ -62,15 +62,11 @@
                     </span>
                 </a>
 
-                <button id="toggleTaskForm"
-                    class="flex items-center gap-4 text-white/70 dark:text-gray-700 hover:text-white dark:hover:text-black
-                           transition-all duration-300 hover:translate-x-2 w-full text-right">
-                    <span class="text-xl transition-transform duration-300 group-hover:scale-110">➕</span>
+                <button class="toggleTaskForm flex items-center gap-4 text-white/70 dark:text-gray-700 hover:text-white dark:hover:text-black transition-all duration-300 hover:translate-x-2 w-full text-right">
+    <span class="text-xl transition-transform duration-300 group-hover:scale-110">➕</span>
+    <span class="opacity-0 group-hover:opacity-100 transition duration-500 text-sm">إضافة واجب</span>
+</button>
 
-                    <span class="opacity-0 group-hover:opacity-100 transition duration-500 text-sm">
-                        إضافة واجب
-                    </span>
-                </button>
 
                 <form method="POST" action="{{ route('logout') }}" class="w-full">
                     @csrf

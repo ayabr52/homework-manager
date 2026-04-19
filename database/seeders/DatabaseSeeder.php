@@ -20,5 +20,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
         \App\Models\User::factory()->count(11)->create();
+
+        $this->call(AdminUserSeeder::class);
     }
 }

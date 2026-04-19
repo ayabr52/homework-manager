@@ -70,14 +70,6 @@
     border-radius: 6px;
 }
 
-/* .dark .fc-event {
-    background-color: #4f46e5 !important;
-    border: none !important;
-    color: white !important;
-    padding: 2px 4px;
-    border-radius: 4px;
-} */
-
 /* Student-friendly event style */
 .fc-event-title {
     display: flex;
@@ -92,3 +84,16 @@
     font-size: 14px;
 }
 
+/*   Color and Text of Calendar       */
+.fc .fc-event {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+    color: #ffffff !important;
+}
+html.dark .fc .fc-event {
+    background-color: rgba(255, 255, 255, 0.7) !important;
+    color: #000000 !important;
+}
+.fc .fc-event-title,
+.fc .fc-event-time {
+    color: inherit !important;
+}

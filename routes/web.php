@@ -60,11 +60,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     // Students
     Route::get('/students/index', [AdminStudentController::class, 'index'])->name('students.index');
     Route::get('/students/search', [AdminStudentController::class, 'search'])->name('students.search');
-
-
-    // add task from admin
-    Route::post('/tasks/{studentId}', [AdminTaskController::class, 'store'])->name('tasks.store');
-
     // Student Tasks
     Route::get('/student/{id}/tasks', [AdminStudentController::class, 'tasks'])->name('students.tasks');
 
@@ -75,12 +70,27 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 
     Route::get('/tasks/{id}', [AdminTaskController::class, 'show'])->name('tasks.show');
 
+        // add task from admin
+    Route::get('/students/{student}/tasks/create', [AdminTaskController::class, 'create'])
+    ->name('tasks.create');
+
+Route::post('/students/{student}/tasks', [AdminTaskController::class, 'store'])
+    ->name('tasks.store');
+
+
     // حذف مهمة
-    Route::delete('/tasks/{id}', [AdminTaskController::class, 'destroy'])->name('tasks.delete');
+   Route::delete('/students/{student}/tasks/{task}', [AdminTaskController::class, 'destroy'])
+    ->name('tasks.delete');
+
     // تعديل مهمة
-    Route::get('/tasks/{id}/edit', [AdminTaskController::class, 'edit'])->name('tasks.edit');
+    Route::get('/students/{student}/tasks/{task}/edit', [AdminTaskController::class, 'edit'])
+    ->name('tasks.edit');
+
+Route::put('/students/{student}/tasks/{task}', [AdminTaskController::class, 'update'])
+    ->name('tasks.update');
+
     // تحديث مهمة
-    Route::put('/tasks/{id}', [AdminTaskController::class, 'update'])->name('tasks.update');
+    Route::put('/tasks/{student}/{task}', [AdminTaskController::class, 'update'])->name('tasks.update');
     // صفحة إنشاء مهمة جديدة
     Route::get('/tasks/create/{studentId}', [AdminTaskController::class, 'create'])->name('tasks.create');
 

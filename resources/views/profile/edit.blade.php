@@ -1,29 +1,28 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+<x-profile-layout>
+    <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('student.dashboard') }}"
+   class="inline-block mb-6 px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition">
+    رجوع
+</a>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
 
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
 
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+    <div class="space-y-8">
+
+        <div class="bg-white dark:bg-gray-800 shadow-xl rounded-xl p-6">
+            <h2 class="text-lg font-semibold mb-4">المعلومات الشخصية</h2>
+            @include('profile.partials.update-profile-information-form')
         </div>
+
+        <div class="bg-white dark:bg-gray-800 shadow-xl rounded-xl p-6">
+            <h2 class="text-lg font-semibold mb-4">تغيير كلمة المرور</h2>
+            @include('profile.partials.update-password-form')
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 shadow-xl rounded-xl p-6">
+            <h2 class="text-lg font-semibold text-red-500 mb-4">حذف الحساب</h2>
+            @include('profile.partials.delete-user-form')
+        </div>
+
     </div>
-</x-app-layout>
+
+</x-profile-layout>

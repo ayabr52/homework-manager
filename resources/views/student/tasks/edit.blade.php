@@ -37,32 +37,45 @@
                 <!-- الوصف -->
                 <div>
                     <label class="text-white font-semibold">الوصف</label>
-                    <textarea name="description"
+                    <textarea name="description" rows="4"
                               class="w-full mt-1 p-3 rounded-xl bg-white/20 text-white placeholder-white/70
-                                     focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                              rows="4" required>{{ $task->description }}</textarea>
+                                     focus:outline-none focus:ring-2 focus:ring-indigo-400">{{ $task->description }}</textarea>
                 </div>
 
-                <!-- تاريخ التسليم -->
-                <div>
-                    <label class="text-white font-semibold">تاريخ التسليم</label>
-                    <input type="date" name="due_date" value="{{ $task->due_date }}"
-                           class="w-full mt-1 p-3 rounded-xl bg-white/20 text-white
-                                  focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                           required>
-                </div>
+                <!-- وقت البداية -->
+<div>
+    <label class="text-white font-semibold">وقت البداية</label>
+    <input type="datetime-local" name="start_at"
+           value="{{ old('start_at', $task->start_at ? $task->start_at->format('Y-m-d\TH:i') : '') }}"
+           class="w-full mt-1 p-3 rounded-xl bg-white/20 text-white
+                  focus:outline-none focus:ring-2 focus:ring-indigo-400">
+    @error('start_at')
+        <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
+    @enderror
+</div>
+
+<!-- وقت النهاية -->
+<div>
+    <label class="text-white font-semibold">وقت النهاية</label>
+    <input type="datetime-local" name="end_at"
+           value="{{ old('end_at', $task->end_at ? $task->end_at->format('Y-m-d\TH:i') : '') }}"
+           class="w-full mt-1 p-3 rounded-xl bg-white/20 text-white
+                  focus:outline-none focus:ring-2 focus:ring-indigo-400">
+    @error('end_at')
+        <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
+    @enderror
+</div>
+
 
                 <!-- الحالة -->
                 <div>
                     <label class="text-white font-semibold">الحالة</label>
-                   <select name="is_done"
-    class="w-full mt-1 p-3 rounded-xl bg-[#1a1a2e]/80 text-white
-           focus:outline-none focus:ring-2 focus:ring-indigo-400">
-    <option class="text-white bg-[#1a1a2e]" value="0" {{ !$task->is_done ? 'selected' : '' }}>غير منجز</option>
-    <option class="text-white bg-[#1a1a2e]" value="1" {{ $task->is_done ? 'selected' : '' }}>منجز</option>
-</select>
-
-
+                    <select name="is_done"
+                            class="w-full mt-1 p-3 rounded-xl bg-[#1a1a2e]/80 text-white
+                                   focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <option class="text-white bg-[#1a1a2e]" value="0" {{ !$task->is_done ? 'selected' : '' }}>غير منجز</option>
+                        <option class="text-white bg-[#1a1a2e]" value="1" {{ $task->is_done ? 'selected' : '' }}>منجز</option>
+                    </select>
                 </div>
 
                 <!-- الأزرار -->

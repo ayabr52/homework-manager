@@ -8,6 +8,14 @@ use Illuminate\Support\Facades\Hash;
 
 class AdminStudentController extends Controller
 {
+    /**
+     * Display a paginated list of all students with their tasks count.
+     *
+     * Retrieves users with the role "student" and loads the number of tasks
+     * assigned to each student. Results are paginated.
+     *
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
         $query = User::where('role', 'student');
@@ -17,8 +25,12 @@ class AdminStudentController extends Controller
         return view('admin.students.index', compact('students'));
     }
 
-
-
+    /**
+     * Display all tasks belonging to a specific student.
+     *
+     * @param  int  $id  The ID of the student.
+     * @return \Illuminate\View\View
+     */
     public function tasks($id)
     {
         $student = User::findOrFail($id);
@@ -27,25 +39,43 @@ class AdminStudentController extends Controller
         return view('admin.students.tasks', compact('student', 'tasks'));
     }
 
+    /**
+     * Search for students by name (AJAX).
+     *
+     * Returns a JSON response containing all matching students
+     * along with their tasks count.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function search(Request $request)
     {
         $students = User::where('role', 'student')
             ->where('name', 'LIKE', '%' . $request->search . '%')
             ->withCount('tasks')
-            ->get(); // لاحظي: بدون paginate
+            ->get();
 
         return response()->json($students);
     }
 
-
-
-    // صفحة إنشاء طالب جديد
+    /**
+     * Show the form for creating a new student.
+     *
+     * @return \Illuminate\View\View
+     */
     public function create()
     {
         return view('admin.students.create');
     }
 
-    // حفظ طالب جديد
+    /**
+     * Store a newly created student in the database.
+     *
+     * Validates the request, hashes the password, and creates a new student user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -58,21 +88,34 @@ class AdminStudentController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
-            'role'     => 'student', // إذا عندك roles
+            'role'     => 'student',
         ]);
 
         return redirect()->route('admin.students.index')
             ->with('success', 'تم إضافة الطالب بنجاح');
     }
 
-    // صفحة تعديل طالب
+    /**
+     * Show the form for editing an existing student.
+     *
+     * @param  int  $id  The ID of the student.
+     * @return \Illuminate\View\View
+     */
     public function edit($id)
     {
         $student = User::findOrFail($id);
         return view('admin.students.edit', compact('student'));
     }
 
-    // تحديث بيانات الطالب
+    /**
+     * Update the specified student's information.
+     *
+     * Validates the request and updates the student's name and email.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id  The ID of the student.
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, $id)
     {
         $student = User::findOrFail($id);
@@ -91,7 +134,14 @@ class AdminStudentController extends Controller
             ->with('success', 'تم تحديث بيانات الطالب');
     }
 
-    // حذف طالب
+    /**
+     * Remove the specified student from the database.
+     *
+     * Deletes the student record permanently.
+     *
+     * @param  int  $id  The ID of the student.
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy($id)
     {
         User::findOrFail($id)->delete();

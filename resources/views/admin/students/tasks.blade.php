@@ -19,7 +19,7 @@
                     <th class="py-3">الوصف</th>
                     <th class="py-3">تاريخ التسليم</th>
                     <th class="py-3">الحالة</th>
-                
+
                 </tr>
             </thead>
 
@@ -29,7 +29,7 @@
 
                         <td class="py-3">{{ $task->subject }}</td>
                         <td class="py-3">{{ $task->description }}</td>
-                        <td class="py-3">{{ $task->due_date }}</td>
+                        <td class="py-3">{{ $task->end_at }}</td>
 
                         <td class="py-3">
                             <span class="px-3 py-1 rounded-lg text-sm
@@ -39,13 +39,13 @@
                         </td>
 
                         <td class="py-3 flex gap-2 justify-end">
+                            <a href="{{ route('admin.tasks.edit', [$student->id, $task->id]) }}"
+                              class="px-3 py-1 rounded-lg bg-indigo-500 text-white text-sm hover:bg-indigo-600">
+                                  تعديل
+                                   </a>
 
-                            <a href="{{ route('admin.tasks.edit', $task->id) }}"
-                               class="px-3 py-1 rounded-lg bg-indigo-500 text-white text-sm hover:bg-indigo-600">
-                                تعديل
-                            </a>
 
-                            <form action="{{ route('admin.tasks.delete', $task->id) }}" method="POST">
+                            <form action="{{ route('admin.tasks.delete', [$student->id, $task->id]) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
                                 <button class="px-3 py-1 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600">
